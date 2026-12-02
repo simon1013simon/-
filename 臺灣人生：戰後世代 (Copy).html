@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>臺灣人生：戰後世代 (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫暖、像長輩翻相簿講故事，給五六年級學生玩
+   IDEA: 老式撕頁日曆，每過五年撕一頁
+   PICTURE: 大大的紅色日曆頁，上面是民國年份與年齡
+   COLOUR/TYPE: 日曆紅 + 白紙 + 墨綠，Noto Sans TC 粗體數字
+   LAYOUT: 左邊日曆與事件，右邊是你與同年出生的平行人生 */
+:root{color-scheme:light;--bg:#f3f1ec;--paper:#ffffff;--ink:#1f2328;--soft:#5d636b;--line:#dedad2;--red:#c8102e;--green:#1f6f6a;--gold:#b07a00;--tint:#fbeaea;--gt:#e6f2f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16171a;--paper:#22242a;--ink:#ecebe7;--soft:#a9adb3;--line:#3a3d44;--red:#ff5a6e;--green:#5cc3b9;--gold:#f0c040;--tint:#3a2025;--gt:#1c3331}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16171a;--paper:#22242a;--ink:#ecebe7;--soft:#a9adb3;--line:#3a3d44;--red:#ff5a6e;--green:#5cc3b9;--gold:#f0c040;--tint:#3a2025;--gt:#1c3331}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f1ec;--paper:#ffffff;--ink:#1f2328;--soft:#5d636b;--line:#dedad2;--red:#c8102e;--green:#1f6f6a;--gold:#b07a00;--tint:#fbeaea;--gt:#e6f2f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);padding:8px 16px;font-weight:700}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:900;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+.small{font-size:14px;color:var(--soft)}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+/* calendar */
+.cal{background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:0 10px 0 -4px var(--line),0 18px 0 -8px var(--line);margin-bottom:22px}
+.cal-top{background:var(--red);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-weight:700;gap:10px;flex-wrap:wrap}
+.rings{display:flex;gap:28px}.rings i{width:12px;height:12px;border-radius:50%;background:var(--bg);display:block}
+.cal-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:18px 22px;align-items:center}
+.year{font-size:clamp(64px,12vw,120px);font-weight:900;line-height:.9;color:var(--red);font-variant-numeric:tabular-nums}
+.year small{display:block;font-size:16px;color:var(--soft);font-weight:700;margin-bottom:6px}
+.age{font-size:26px;font-weight:900}
+.flip{animation:flip .5s ease-out}
+@keyframes flip{from{transform:perspective(600px) rotateX(-70deg);transform-origin:top;opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.flip{animation:none}}
+.prog{display:flex;gap:4px;margin:0 0 14px;flex-wrap:wrap}
+.prog span{flex:1 1 20px;height:8px;border-radius:4px;background:var(--line)}
+.prog span.done{background:var(--green)}.prog span.now{background:var(--red)}
+/* tokens */
+.acts{display:grid;gap:10px;margin:14px 0}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.act b{font-size:18px}.act .small{display:block}
+.ctr{display:flex;align-items:center;gap:8px}.ctr button{width:44px;padding:0;font-size:22px}
+.dots{display:flex;gap:4px;min-width:62px;justify-content:center}.dots i{width:16px;height:16px;border-radius:50%;background:var(--red);display:block}
+.left{font-weight:900;font-size:18px}
+.hist{background:var(--gt);border-radius:12px;padding:14px 16px;margin:12px 0}
+.hist h3{color:var(--green)}
+.res{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.res li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:1px 9px;margin:2px 4px 0 0;white-space:nowrap}
+.up{background:var(--gt);color:var(--green)}.down{background:var(--tint);color:var(--red)}
+.choice{border:2px dashed var(--red);border-radius:14px;padding:16px;margin:14px 0;background:var(--paper)}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts button{text-align:start;font-weight:500;border-width:2px}
+.opts button b{display:block;font-size:17px}
+.warn{background:var(--tint);color:var(--red);font-weight:700;border-radius:10px;padding:10px 12px}
+textarea,input[type=text]{width:100%;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:10px;background:var(--paper)}
+textarea{min-height:110px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+/* side */
+.side{display:grid;gap:14px}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.badge{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--tint)}
+.who b{font-size:18px;display:block;line-height:1.2}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.fill{height:100%;border-radius:5px;transition:width .6s}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.shelf{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.item{display:grid;justify-items:center;font-size:24px;line-height:1.1;background:var(--bg);border-radius:10px;padding:6px 6px 4px;min-width:58px}
+.item small{font-size:12px;color:var(--soft)}
+.mini .shelf .item{font-size:18px;min-width:0;padding:4px}
+.mini .last{font-size:14px;color:var(--soft);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+/* start + ending */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.fams{grid-template-columns:minmax(0,1fr)}}
+.fams button{display:grid;gap:2px;justify-items:center;font-weight:500;padding:12px 6px}
+.fams button span{font-size:28px}
+.note{font-size:14px;color:var(--soft);border-left:4px solid var(--line);padding-left:10px;margin-top:16px}
+.eras{display:grid;gap:14px}
+.era{border-radius:14px;padding:14px 16px;background:var(--paper);border:1px solid var(--line)}
+.era>h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.era ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.era li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;font-size:15px}
+.era li>b{color:var(--red);white-space:nowrap}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp .card.me{border:2px solid var(--red)}
+section{margin:26px 0}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
+.toast{color:var(--green);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1>臺灣人生：戰後世代</h1>
+  <p>遊戲載入中……</p>
+</div>
+<script>
+window.onerror=function(m,u,l){var a=document.getElementById("app");if(a)a.insertAdjacentHTML("beforeend","<p style=\"color:#c8102e;font-weight:700\">遊戲發生錯誤："+m+"（第"+l+"行）請截圖給老師。</p>")};
+{
+const $=s=>document.querySelector(s);
+const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STATS=[['eco','家庭經濟','var(--gold)'],['skill','能力學歷','#3d7ad6'],['health','健康','var(--red)'],['happy','家庭幸福','var(--green)']];
+const FAM={
+ T:{label:'佃農家',place:'桃園鄉下',icon:'🌾',start:{eco:15,skill:10,health:60,happy:50},items:[['🪓','舊鋤頭和斗笠']],job:'tenant',names:{m:['阿土','金水','阿福','添丁','水木','阿財','有田','清松','阿旺','榮發'],f:['阿秀','阿惜','秀英','月娥','素珠','阿玉','春花','玉蘭','阿梅','秀琴']},intro:'家裡向地主租田耕作，大部分的收成要繳給地主當租金，生活很辛苦。'},
+ L:{label:'地主家',place:'臺南',icon:'🏯',start:{eco:70,skill:30,health:70,happy:60},items:[['🌾','大片田地'],['🏡','三合院大厝'],['🛏️','紅眠床'],['💍','金飾'],['🚲','腳踏車'],['📻','收音機']],job:'landlord',names:{m:['文雄','世昌','敬堂','啟明','德明','俊彥','耀宗','振聲','宗翰','錦堂'],f:['淑貞','婉如','雅惠','靜宜','淑芬','慧君','秀蓮','美智','玉霞','素卿']},intro:'家裡有很多田地，租給佃農耕作，靠收租金過生活。'},
+ S:{label:'城市小商家',place:'臺北大稻埕',icon:'🏪',start:{eco:40,skill:25,health:60,happy:55},items:[['🏪','店面'],['🧮','算盤'],['⚖️','桿秤'],['🚲','送貨腳踏車']],job:'shop',names:{m:['明德','金發','正義','國華','建成','志明','永福','進財','清輝','榮輝'],f:['美玲','麗珠','秀鳳','碧霞','麗華','美惠','春美','月嬌','寶珠','惠美']},intro:'家裡在城市開雜貨店，賣米、糖和日用品，一家人輪流顧店。'}
+};
+const JOBS={tenant:['佃農',3],farmer:['自耕農',4],landlord:['收租地主',3],rentier:['靠存款過日子',2],owner:['工廠老闆',6],shop:['開店做生意',4],local:['家鄉上班族',4],factory:['工廠作業員',5],electronic:['電子廠技術員',6],builder:['建設工人',5],engineer:['科技工程師',7],brand:['品牌公司老闆',8]};
+const ITEMS=[
+ {e:'👖',n:'麵粉袋褲子',y:43,until:53,max:45,msg:'家裡買不起布，媽媽把美援的麵粉袋縫成褲子給你穿，上面還印著字呢。',short:'穿上麵粉袋縫的褲子'},
+ {e:'💡',n:'電燈',y:48,min:20},
+ {e:'📻',n:'收音機',y:48,until:62,min:45},
+ {e:'🚲',n:'腳踏車',y:53,min:40},
+ {e:'👕',n:'成衣',y:55,min:35,need:'麵粉袋褲子',rep:'麵粉袋褲子',msg:'加工出口區生產的成衣便宜又好看，你終於換掉麵粉袋褲子，穿上普通的衣服了！',short:'換掉麵粉袋褲子，穿上普通衣服'},
+ {e:'🍚',n:'電鍋',y:58,min:50},
+ {e:'📺',n:'黑白電視',y:63,until:72,min:60,rep:'收音機'},
+ {e:'🛵',n:'機車',y:68,min:55},
+ {e:'🧊',n:'冰箱',y:73,min:65},
+ {e:'☎️',n:'家用電話',y:73,until:87,min:60},
+ {e:'📺',n:'彩色電視',y:73,min:68,rep:'黑白電視'},
+ {e:'🖥️',n:'個人電腦',y:83,until:92,min:72},
+ {e:'🚗',n:'汽車',y:83,min:85},
+ {e:'📱',n:'手機',y:88,until:97,min:65},
+ {e:'💻',n:'筆記型電腦',y:93,min:75,rep:'個人電腦'},
+ {e:'📲',n:'智慧型手機',y:98,min:70,rep:'手機'}];
+const itemMsg=i=>i.msg||(i.had?`家裡的${i.had}換成了${i.e} ${i.n}`:`家裡添了新東西：${i.e} ${i.n}`);
+const itemShort=i=>i.short||(i.had?`${i.had}換成${i.n}`:`添了${i.n}`);
+const R=(t,d,x)=>({t,d:d||{},x:x||{}});
+const VENT={
+ factory:{b:.15,s:()=>R('投資成功！紡織工廠上了軌道，訂單越來越多。',{eco:12,happy:4}),f:()=>R('投資失敗：工廠經營不善，虧了一大筆錢，只好關門。',{eco:-15,happy:-6},{job:'rentier',remove:'紡織工廠'})},
+ company:{b:0,s:()=>R('創業成功！公司接到國外大廠的訂單，業績蒸蒸日上。',{eco:18,happy:5}),f:()=>R('創業失敗：公司技術跟不上，賠光了積蓄，只好關門。',{eco:-15,happy:-6},{job:'local',remove:'電子零件公司'})},
+ brand:{b:-.1,s:()=>R('品牌成功！你們的品牌在國外打出名號，MIT成為品質保證。',{eco:25,happy:8},{job:'brand',item:['🏷️','自有品牌']}),f:()=>R('品牌失敗：產品賣不出去，賠了很多錢，只好回頭接代工訂單。',{eco:-15,happy:-5})},
+ move:{b:.1,s:()=>R('外移順利：國外工廠的成本低，利潤回來了。',{eco:10}),f:()=>R('外移不順：人生地不熟，管理出了問題，虧了不少錢。',{eco:-10,happy:-3})}};
+const chance=(l,k)=>Math.max(.15,Math.min(.9,.15+l.skill*.0075+VENT[k].b));
+const odds=(l,k)=>`（成功機率約 ${Math.round(chance(l,k)*10)*10}%，能力越高越容易成功）`;
+const isFarm=l=>['tenant','farmer'].includes(l.job);
+const MINI=[
+ {t:'颱風來襲，田裡的作物損失不少。',d:{eco:-5},c:isFarm},
+ {t:'今年風調雨順，收成特別好！',d:{eco:5},c:isFarm},
+ {t:'生了一場病，休養了好一陣子。',d:{health:-8}},
+ {t:'鄰居們互相幫忙，大家感情很好。',d:{happy:4}},
+ {t:'家裡的長輩生病，需要大家輪流照顧。',d:{happy:-3,eco:-3}},
+ {t:'這幾年工作特別順利。',d:{eco:5},c:l=>!isFarm(l)}];
+
+const ROUNDS=[
+{age:0,title:'戰後初期・沉重的地租',
+ hist:'民國34年日本戰敗，中華民國接收臺灣。戰後經濟困頓，物價飛漲。當時多數臺灣人務農，但農民大多向地主租地耕作，收成的一半以上要繳給地主當租金。',
+ apply:l=>[R('你出生了！家裡多了一個新成員，也多了一張嘴要吃飯。',{eco:-4,happy:5}),
+  l.fk==='T'?R('爸媽辛苦種了一整年，收成的一半以上要繳給地主，剩下的只夠一家人勉強糊口。',{eco:2})
+  :l.fk==='L'?R('佃農繳來的租穀堆滿了穀倉，家裡生活不愁吃穿。',{eco:6})
+  :R('戰後物價一直漲，店裡的生意很難做。',{eco:-2})]},
+{age:5,title:'四萬元換一元・三七五減租',
+ hist:'戰後物價飛漲，政府發行新臺幣，舊臺幣四萬元只能換新臺幣一元。同一年推動「三七五減租」：收成1000公斤，最多只要繳375公斤給地主。',
+ apply:l=>l.fk==='T'?[R('收成1000公斤，以前要繳一半以上，現在最多只要繳375公斤！家裡終於比較吃得飽了。',{eco:10,happy:6})]
+  :l.fk==='L'?[R('佃農繳的租從收成的一半以上，降到最多千分之375，家裡的收入少了一大截。',{eco:-9,happy:-2})]
+  :[R('店裡存的舊臺幣一下子變得不值錢，爸媽很煩惱。',{eco:-8,happy:-3})]},
+{age:10,title:'耕者有其田・美援來了',
+ hist:'民國42年，政府推動「耕者有其田」，徵收地主的部分土地，再讓農民分期付款購買。美國的援助也來了：麵粉、奶粉、棉花送到臺灣，麵食和牛奶漸漸出現在餐桌上。',
+ apply:l=>{const a=[R('學校發美援奶粉，你第一次喝到牛奶；家裡也開始常吃麵條和饅頭。',{happy:2})];
+  if(l.fk==='T')a.push(R('家裡用分期付款買下了自己的田！爸媽種田更起勁了。',{eco:12,happy:8},{job:'farmer',item:['🌱','自己的田']}));
+  else if(l.fk==='L')a.push(R('政府徵收了家裡大部分的田，發給一些補償，只剩下少量田地。',{eco:-14,happy:-5},{remove:'大片田地',item:['🌱','剩下的少量田地']}));
+  else a.push(R('美援麵粉便宜又多，店裡開始賣麵粉，生意變好了。',{eco:5}));return a},
+ choice:l=>l.fk!=='L'?null:{q:'爸媽在討論：政府給的補償要怎麼用？',opts:[
+  {t:'投資到城市開工廠',d:'可能賺更多，也可能虧本'+odds(l,'factory'),f:l=>R('爸媽用補償到城市開了一間紡織工廠，結果要過幾年才知道。',{eco:-4},{job:'owner',item:['🏭','紡織工廠'],venture:'factory'})},
+  {t:'存起來慢慢用',d:'比較安全，但收入會慢慢變少',f:()=>R('爸媽把補償存起來，靠剩下的田和存款過日子。',{},{job:'rentier'})}]}},
+{age:15,title:'民生工業起步',
+ hist:'政府用美援的資金興建發電廠、水利與交通建設，也發展紡織、塑膠、食品加工等民生工業。鳳梨罐頭大量外銷，日常用品越來越多。',
+ apply:l=>l.fk==='T'?[R('家裡種的鳳梨賣給罐頭工廠，多了一筆收入。',{eco:3})]
+  :l.job==='owner'?[R('家裡工廠生產的棉布供不應求！',{eco:10})]
+  :l.job==='rentier'?[R('存款越用越少，家裡開始省吃儉用。',{eco:-3})]
+  :[R('店裡的商品種類越來越多，生意變好。',{eco:5})],
+ choice:l=>({q:'你國小畢業了，要考初中、繼續讀書嗎？',opts:[
+  {t:'請家教，考進城裡的好學校',d:'家裡有錢才辦得到',need:70,f:()=>R('爸媽請了家教，你考進城裡有名的初中。',{skill:14,eco:-6},{flags:{edu:1}})},
+  {t:'考初中，繼續讀書',d:'能力提升，但要繳學費，也不能幫忙家裡',need:30,f:()=>R('你考上初中，每天走很遠的路去上學。',{skill:8,eco:-6},{flags:{edu:1}})},
+  {t:'留在家裡幫忙',d:'家裡多一個幫手',f:l=>R(l.fk==='S'?'你開始在店裡顧店、送貨。':l.fk==='T'?'你開始下田幫忙，曬得黑黑的。':'你開始幫忙家裡的事業。',{eco:5,happy:2})}]}),
+ reflect:'美援同時送來「物資」（麵粉、奶粉）和「資金」（蓋發電廠、水庫）。這兩種援助解決的問題有什麼不同？'},
+{age:20,title:'石門水庫完工',
+ hist:'民國53年，運用美援資金興建的石門水庫完工，提供農田穩定的灌溉水。民生必需品產量增加，價格也比較穩定。',
+ apply:l=>{const a=[R('日用品變多、價格穩定，日子安心多了。',{happy:3})];
+  if(l.fk==='T')a.push(R('有了石門水庫的灌溉水，稻子收成更穩定。',{eco:8}));
+  else if(l.job==='owner')a.push(R('工廠添購新機器，產量增加。',{eco:6}));
+  else if(l.job==='rentier')a.push(R('家裡的存款還在慢慢減少。',{eco:-2}));
+  else a.push(R('客人買得起更多東西了。',{eco:4}));return a},
+ choice:l=>l.flags.edu>=1?{q:'你初中畢業了，接下來呢？',opts:[
+  {t:'考高中，繼續讀',d:'將來有機會讀大學',need:35,f:()=>R('你考上高中，成績不錯。',{skill:10,eco:-6},{flags:{edu:2}})},
+  {t:'開始工作賺錢',d:'早點幫家裡分擔',f:()=>R('你開始工作，把薪水交給爸媽貼補家用。',{eco:6})}]}:null},
+{age:25,title:'加工出口區・工作機會變多',
+ hist:'民國55年起，政府陸續設立加工出口區，鼓勵國內外廠商設工廠，生產成衣、塑膠製品、家電。工作機會大增，很多年輕人從農村到工廠工作，其中女性占了大多數。',
+ apply:l=>{const a=[R('經濟起飛，到處都在找人工作。',{eco:2})];
+  if(l.fk==='S')a.push(R('附近工廠多了，來店裡買東西的人也多了。',{eco:4}));
+  if(l.fk==='T')a.push(R('村子裡的年輕人一個個離開，到城市的工廠工作。',{happy:-2}));
+  if(l.job==='owner')a.push(R('家裡工廠接到很多外銷訂單。',{eco:6}));return a},
+ choice:l=>{const o=[];
+  if(l.job==='owner')o.push({t:'到家裡工廠幫忙，擴大生產',d:'賺更多，但很累',f:()=>R('你和爸媽一起管理工廠，訂單接不完。',{eco:10,health:-4})});
+  else{
+   o.push({t:'到加工出口區的工廠上班',d:'收入穩定，但工作辛苦',f:l=>R(l.gender==='f'?'你成為加工出口區的女工，生產線一天三班，你靠加班存錢、貼補家用。女工們撐起了加工產業的一片天！':'你進了加工出口區的工廠，每個月領薪水，生活穩定多了。',{eco:6,health:-3},{job:'factory'})});
+   o.push({t:'上班，晚上再讀夜間部',d:'邊工作邊進修，非常辛苦',f:()=>R('你白天在工廠上班，晚上去夜間部上課，常常累到睡著。',{eco:4,skill:8,health:-6},{job:'factory'})});
+   o.push({t:'留在家鄉',d:l.fk==='T'?'繼續種田':l.fk==='S'?'接手家裡的店':'在家鄉找工作',f:l=>R(l.fk==='T'?'你留下來種田，現在農村開始用耕耘機了。':l.fk==='S'?'你接手家裡的雜貨店。':'你在家鄉找了一份工作。',{happy:5},l.job==='rentier'?{job:'local'}:{})});}
+  if(l.flags.edu>=2){o.push({t:'考大學',d:'能力大幅提升，但要再花好幾年',need:40,f:()=>R('你考上大學！全家都很驕傲。',{skill:15,eco:-7,happy:4},{flags:{edu:3}})});
+   o.push({t:'出國留學',d:'眼界大開，但非常花錢',need:70,f:()=>R('你出國留學，學到最新的技術，也認識了世界。',{skill:22,eco:-12,happy:2},{flags:{edu:3}})})}
+  return{q:'你長大成人了，要往哪裡走？',opts:o}},
+ reflect:'很多年輕人離開農村到工廠工作，對農村的家庭會有什麼影響？'},
+{age:30,title:'能源危機・十大建設',
+ hist:'民國62年，西亞產油國限制石油出口，油價大漲，全球經濟不景氣。政府推動「十大建設」：高速公路、鐵路電氣化、港口、大煉鋼廠、造船廠、石油化學工業……創造許多工作機會。',
+ apply:l=>{const a=[R('你和另一半組成了家庭。',{happy:6})];
+  if(['factory','electronic'].includes(l.job))a.push(R('能源危機讓工廠訂單變少，加班沒了，收入減少。',{eco:-6}));
+  else if(l.job==='owner')a.push(R('原料變貴、訂單減少，工廠經營很困難。',{eco:-10,happy:-3}));
+  else if(isFarm(l))a.push(R('肥料和農藥都變貴了。',{eco:-3}));
+  else a.push(R('物價上漲，大家買東西變得很省。',{eco:-4}));return a},
+ choice:l=>l.job==='owner'?null:{q:'十大建設正在各地招募工人，你要？',opts:[
+  {t:'去建設工地工作',d:'工作機會多，但很耗體力',f:()=>R('你加入十大建設的工程，每天在烈日下工作。',{eco:6,health:-5},{job:'builder'})},
+  {t:'留在原本的工作',d:'穩穩過日子',f:()=>R('你留在原本的崗位，撐過這段不景氣。',{happy:2})}]}},
+{age:35,title:'高速公路全線通車',
+ hist:'民國67年，中山高速公路（國道1號）全線通車，沿途設有人工收費站，用回數票或現金繳費。南北往來快多了，貨物也運得更快。',
+ apply:l=>{const a=[R('回老家、出遠門都快多了。',{happy:4})];
+  if(l.job==='builder')a.push(R('你參與的工程完工通車了，你覺得很驕傲！',{eco:4,skill:4}));
+  else if(['shop','local'].includes(l.job))a.push(R('貨物運得更快，進貨更方便。',{eco:5}));
+  else if(isFarm(l))a.push(R('菜和水果能更快運到城市去賣。',{eco:3}));
+  else if(l.job==='owner')a.push(R('產品從工廠運到港口更快了。',{eco:5}));return a},
+ reflect:'十大建設和高速公路讓生活更便利，但也可能帶來哪些問題？'},
+{age:40,title:'新竹科學園區設立',
+ hist:'民國69年，政府在有大學、研究機構、交通便利的新竹設立第一座科學園區，引進電子、資訊等科技產業。',
+ apply:()=>[R('新聞上常常出現「科學園區」這個新名詞。')],
+ choice:l=>{const o=[
+  {t:'鼓勵孩子讀理工，將來去科學園區',d:'要花不少補習費',need:40,f:()=>R('你省吃儉用，讓孩子去補習、努力讀書。',{eco:-3},{flags:{kid:'tech'}})},
+  {t:'希望孩子將來接手家裡的工作',d:'一家人在一起',f:()=>R('你常帶孩子一起工作，教他家裡的本事。',{happy:3},{flags:{kid:'home'}})}];
+  o.push({t:'自己出資，開一間電子公司',d:'要有一大筆資金'+odds(l,'company'),need:70,f:()=>R('你拿出積蓄，在科學園區附近開了一間電子零件公司，成敗要看接下來幾年。',{eco:-10,skill:4},{job:'owner',item:['🏭','電子零件公司'],venture:'company'})});
+  if(l.flags.edu>=3)o.unshift({t:'自己轉到科學園區工作',d:'你有大學學歷，可以試試看',f:()=>R('你進了新竹科學園區的電子公司，成為工程師！',{skill:6,eco:4},{job:'engineer'})});
+  return{q:'你的孩子上小學了。看到科學園區設立，你怎麼想？',opts:o}}},
+{age:45,title:'工資上漲・代工的挑戰',
+ hist:'工人薪水上漲，生產成本提高，只靠便宜代工的工廠失去競爭力，有些訂單轉到工資更低的地方。臺灣企業開始轉型：建立自有品牌，或投入科技產業。',
+ apply:l=>l.job==='owner'?[R('代工利潤越來越少，國外客戶把訂單轉到更便宜的地方。',{eco:-6})]
+  :['factory','builder'].includes(l.job)?[R('工廠訂單減少，同事一個個離職。',{eco:-4,happy:-2})]
+  :[R('大家的收入提高，生活越來越好。',{eco:4})],
+ choice:l=>l.job==='owner'?{q:'家裡的代工廠失去競爭力，怎麼辦？',opts:[
+  {t:'建立自有品牌',d:'要自己設計、行銷，成功了價值很高'+odds(l,'brand'),f:()=>R('你開始自己設計產品、打廣告，就像臺灣自行車廠建立自己的品牌一樣。能不能成功，要看接下來幾年。',{eco:-12,skill:5},{venture:'brand'})},
+  {t:'把工廠搬到工資較低的地方',d:'繼續代工，但要常常離家'+odds(l,'move'),f:()=>R('工廠搬到國外，你常常兩地奔波。',{happy:-5},{venture:'move'})},
+  {t:'收掉工廠，改開店',d:'小本經營，比較安穩',f:()=>R('你把工廠收了，開了一間小店。',{eco:-3,happy:3},{job:'shop',remove:'紡織工廠',item:['🏪','自己開的小店']})}]}
+  :['factory','builder'].includes(l.job)?{q:'工作越來越不穩定，你要？',opts:[
+  {t:'去學電子技術，轉到電子廠',d:'要重新學習',f:()=>R('你上了職業訓練課程，轉到電子廠做裝配和測試。',{skill:6,eco:-2},{job:'electronic'})},
+  {t:'回家鄉開一間小店',d:'自己當老闆',f:()=>R('你回到家鄉開了一間小吃店。',{happy:3},{job:'shop'})}]}:null},
+{age:50,title:'晶圓代工・MIT走向世界',
+ hist:'民國76年，台積電成立，開創晶圓專業代工；晶片就像科技產品的大腦。臺灣的電腦品牌也賣到全世界，MIT成為品質的標誌。民國80年，環島鐵路完成。',
+ apply:l=>{const a=[];
+  if(l.job==='engineer')a.push(R('科技產業蓬勃發展，你的薪水和責任都變多了。',{eco:12,health:-3}));
+  if(l.job==='electronic')a.push(R('電子業興盛，你的技術很搶手。',{eco:8}));
+  if(!a.length)a.push(R('生活中臺灣製造的產品越來越多。',{eco:2,happy:2}));return a},
+ reflect:'專業代工和自有品牌，各需要哪些不同的能力？'},
+{age:55,title:'增設科學園區',
+ hist:'為了區域均衡發展，政府陸續在南部、中部增設科學園區。園區帶來工作機會，也帶來農地變廠房、房價上漲、交通擁擠、用水用電吃緊等問題。',
+ apply:l=>{const a=[];
+  const far=l.flags.kid&&l.happy<40&&Math.random()<.6;
+  if(far)a.push(l.flags.kid==='tech'?R('孩子和你關係疏遠，大學沒讀完就去外地工作，很少聯絡。',{happy:-5}):R('孩子和你處不來，不願意接手家裡的工作，搬到城市去了。',{happy:-5}));
+  else if(l.flags.kid==='tech')a.push(R('你的孩子大學畢業，成為科學園區的工程師！',{eco:6,happy:6}));
+  else if(l.flags.kid==='home')a.push(R('孩子長大了，回來接手家裡的工作。',{happy:6,eco:2}));
+  if(l.fk==='T')a.push(R('附近蓋了工業區，灌溉用水變得緊張，農地也越來越少。',{happy:-3}));
+  if(['shop','local'].includes(l.job))a.push(R('園區帶來很多人口，生意變好，但房租也漲了。',{eco:4}));
+  if(!a.length)a.push(R('路上的車越來越多，交通變得擁擠。',{happy:-1}));return a},
+ reflect:'科學園區帶來工作機會，也帶來哪些挑戰？'},
+{age:60,title:'科技走進生活',
+ hist:'電腦、網路、手機越來越普及，臺灣成為世界重要的科技產品生產重鎮。',
+ apply:l=>[R('家裡開始用網路，和遠方的親友聯絡更方便。',{happy:3}),
+  ['engineer','electronic','brand'].includes(l.job)?R('科技業持續成長，工作很忙但收入不錯。',{eco:6,health:-2}):R('收入慢慢增加，日子過得還不錯。',{eco:3})]},
+{age:65,title:'灣寶：守護農地',
+ hist:'民國97年，政府計畫徵收苗栗後龍灣寶的農地，興建科技園區。洪箱和張木村夫婦帶領農民團結起來反對徵收。民國100年，開發案被駁回，灣寶的農民守住了農地。',
+ apply:l=>[R(l.fk==='T'?'你想到，如果自己家的田也被畫進徵收範圍……':'你在新聞上看到灣寶農民守護農地的消息。')],
+ choice:l=>l.fk==='T'?{q:'如果你家的田也要被徵收，你會？',opts:[
+  {t:'同意徵收，拿補償金',d:'得到一筆錢，但失去世代耕作的土地',f:()=>R('你拿到補償金，但看著田變成工地，心裡很捨不得。',{eco:12,happy:-6},{stance:'同意徵收',remove:'自己的田'})},
+  {t:'和大家一起守護農地',d:'要花很多時間陳情、溝通',f:()=>R('你和鄰居一起表達意見，最後開發案被駁回，農地守住了！',{happy:8,skill:3},{stance:'守護農地'})}]}
+  :{q:'你怎麼看灣寶這件事？',opts:[
+  {t:'發展科技產業比較重要',d:'可以帶來工作機會',f:()=>R('你認為科學園區能帶來工作機會。',{},{stance:'發展優先'})},
+  {t:'保護農地比較重要',d:'農地和糧食是下一代的根本',f:()=>R('你認為農地和糧食是下一代的根本。',{},{stance:'保護農地'})},
+  {t:'政府、企業、居民要一起討論',d:'找到兼顧各方的辦法',f:()=>R('你認為應該公開溝通，兼顧發展和居民的權益。',{happy:2},{stance:'溝通兼顧'})}]},
+ reflect:'政府、企業和居民可以怎麼做，才能兼顧發展和居民的權益？'}];
+
+const BIRTH=34,END=BIRTH+70;
+const ERAS=[[34,54,'農業社會・戰後重建'],[55,68,'工業發展・加工出口'],[69,200,'邁向科技島']];
+let S={phase:'start'};
+const lives=()=>[S.player,...S.others];
+const SURN=['林','陳','黃','張','李','王','吳','劉','蔡','楊','許','鄭','謝','郭','洪','曾','邱','廖','賴','周','葉','蘇','莊','呂','江','何','蕭','羅','高','潘','簡','游','詹','彭','施','沈'];
+let usedSurn=[];
+function makeName(fk,g){let sn;do{sn=rnd(SURN)}while(usedSurn.includes(sn));usedSurn.push(sn);return sn+rnd(FAM[fk].names[g])}
+function makeLife(fk,g,me){const f=FAM[fk],l={fk,gender:g,name:makeName(fk,g),...f.start,job:f.job,flags:{edu:0},items:[],log:[],isPlayer:me,stance:''};
+ f.items.forEach(([e,n])=>addItem(l,e,n));if(fk==='S')l.got.push('腳踏車');return l}
+function addItem(l,e,n){l.got=l.got||[];if(l.got.includes(n))return false;l.got.push(n);l.items.push({e,n});return true}
+function applyRes(l,r){for(const k in r.d)l[k]=clamp(l[k]+r.d[k]);const x=r.x;
+ if(x.job)l.job=x.job;if(x.flags)Object.assign(l.flags,x.flags);if(x.stance)l.stance=x.stance;if(x.venture)l.flags.venture={k:x.venture,p:chance(l,x.venture)};if(x.remove)l.items=l.items.filter(i=>i.n!==x.remove);if(x.item)addItem(l,x.item[0],x.item[1])}
+function checkItems(l,y){const n=[];for(const it of ITEMS){if(y<it.y||(it.until&&y>it.until))continue;
+ if(it.min!=null&&l.eco<it.min)continue;if(it.max!=null&&l.eco>it.max)continue;
+ if(it.need&&!l.items.some(i=>i.n===it.need))continue;
+ const old=it.rep&&l.items.find(i=>i.n===it.rep);
+ if(addItem(l,it.e,it.n)){if(old)l.items=l.items.filter(i=>i!==old);n.push({...it,had:old&&!it.msg?old.n:''})}}return n}
+function budget(l,age){const b=budget0(l,age);b.minRest=l.flags.sick?1:0;b.minFam=l.flags.crisis?1:0;
+ if(b.minRest)b.note+=' 你上次生了重病，這五年至少要用 1 顆時間豆養病。';
+ if(b.minFam)b.note+=' 家裡出現危機，這五年至少要用 1 顆時間豆陪家人、修補關係。';
+ if(b.minWork+b.minRest+b.minFam>3)b.minWork=3-b.minRest-b.minFam;return b}
+const PAID=3;
+function budget0(l,age){const bonus=l.eco>=90?3:l.eco>=70?2:l.eco>=50?1:0,rich=bonus>0,total=3+bonus;
+ const paid=rich?`家裡經濟${l.eco>=90?'非常富裕':l.eco>=70?'寬裕':'還不錯'}，可以花錢多買 ${bonus} 顆時間豆（每顆家庭經濟 -${PAID}），也能${age<10?'上幼稚園':'補習、學才藝'}。`:'';
+ if(age<10)return{total,minWork:0,rich,kid:true,note:paid||(l.eco<30?'你還小，不用工作。不過家裡忙著賺錢，爸媽比較沒空陪你。':'你還小，最重要的是玩耍、長大和學習。')};
+ if(age<15&&l.eco<50)return{total,minWork:1,rich,
+  note:l.eco<30?'家裡經濟困難，放學後要幫忙家裡：至少 1 顆時間豆要用在幫家裡工作。':'家裡經濟普通，放學後要幫忙家裡：至少 1 顆時間豆要用在幫家裡工作。'};
+ return{total,minWork:l.eco<30?2:l.eco<50?1:0,rich,
+ note:l.eco<30?'家裡經濟困難，爸媽需要你幫忙賺錢：至少 2 顆時間豆要用在工作。':l.eco<50?'家裡經濟普通，至少要拿 1 顆時間豆幫忙家裡。':paid}}
+const okOpt=(o,l)=>!o.need||l.eco>=o.need;
+function labels(age){
+ if(age<10)return{study:['聽故事・學認字','能力 +'],work:['做小家事','照顧弟妹、掃地，家庭經濟 +一點'],family:['跟家人在一起','家庭幸福 +'],rest:['玩耍探索','健康 +'],tutor:['上幼稚園','能力 ++，要花錢']};
+ if(age<20)return{study:['認真讀書','能力 +，要繳學費'],work:['幫家裡工作','家庭經濟 +'],family:['陪家人','家庭幸福 +'],rest:['休息玩耍','健康 +'],tutor:['補習・請家教','能力 ++，很花錢']};
+ return{study:['進修學習','能力 +'],work:['努力工作','家庭經濟 +'],family:['陪伴家人','家庭幸福 +'],rest:['休息保健','健康 +'],tutor:['出國考察・上課','能力 ++，很花錢']}}
+function allocRes(l,a,age,y){const k=JOBS[l.job][1],used=a.study+a.work+a.family+a.rest+(a.tutor||0);
+ const hf=l.health<20?.4:l.health<40?.7:1;
+ const work=(age<10?a.work:age<15?a.work*1.5:a.work*k*.8*(1+l.skill/200))*hf;
+ const t=a.tutor||0;
+ const d={skill:a.study*(age>=20?4:5)+t*8,eco:work-t*4-(age>=10&&age<20?a.study*2:0),happy:a.family*(age<10&&l.eco<30?3:5),health:a.rest*5};
+ if(!a.rest)d.health-=age>=15?6:3;if(!a.family)d.happy-=4;
+ if(age>=15&&a.work>=2)d.health-=(a.work-1)*2;if(age>=45)d.health-=3;if(age>=60)d.health-=3;
+ if(age>=20)d.eco-=10;if(y>=55)d.eco+=2;d.eco-=Math.max(0,used-3)*PAID;
+ for(const q in d)d[q]=Math.round(d[q]);return R('',d,{alloc:true})}
+function aiAlloc(l,age){const b=budget(l,age),a={study:0,work:b.minWork,family:b.minFam,rest:Math.max(b.minRest,l.health<40&&b.minWork<b.total?1:0),tutor:0};
+ const ks=b.rich?['study','work','family','rest','tutor']:['study','work','family','rest'];
+ const n=3+[...Array(b.total-3)].filter(()=>Math.random()<.7).length;
+ for(let i=b.minWork+a.rest+a.family;i<n;i++)a[rnd(ks)]++;return a}
+function chips(d){return Object.entries(d).filter(([,v])=>v).map(([k,v])=>{const s=STATS.find(x=>x[0]===k);return`<span class="chip ${v>0?'up':'down'}">${s[1]} ${v>0?'+':''}${v}</span>`}).join('')}
+function ecoWord(v){return v<25?'困苦':v<45?'勉強溫飽':v<65?'小康':v<85?'富足':'富裕'}
+
+function start(fk){
+ if(!fk){const r=Math.random()*10;fk=r<5?'T':r<6.5?'L':'S'}
+ const g=()=>Math.random()<.5?'m':'f';usedSurn=[];
+ S={phase:'intro',player:makeLife(fk,g(),true),others:['T','L','S'].filter(k=>k!==fk).map(k=>makeLife(k,g(),false)),i:0,alloc:null,refl:[],flip:true};render()}
+function beginRound(){S.flip=true;const r=ROUNDS[S.i];if(r.age===0){resolve();return}
+ const b=S.budget=budget(S.player,r.age),a=S.alloc={study:0,work:b.kid?0:Math.max(1,b.minWork),family:b.minFam,rest:b.minRest,tutor:0};
+ if(a.work+a.family+a.rest>3)a.work=b.minWork;
+ for(const k of['study','family','rest'])if(a.study+a.work+a.family+a.rest<b.total)a[k]++;
+ S.phase='alloc';render()}
+function resolve(){const r=ROUNDS[S.i],y=BIRTH+r.age;
+ for(const l of lives()){if(l.dead)continue;const res=[];
+  if(r.age>=5){l.flags.sick=false;l.flags.crisis=false;res.push(allocRes(l,l.isPlayer?S.alloc:aiAlloc(l,r.age),r.age,y));
+   const w=Math.round((l.eco-50)*.12);
+   if(w>=2)res.push(R('家裡有積蓄和產業，錢會再生錢。',{eco:w}));
+   else if(w<=-2)res.push(R('家裡缺錢只好借貸，要付利息，日子更緊。',{eco:w}));}
+  if(r.age>=10&&l.happy<40)res.push(R('家裡常常吵架，壓力很大，身體也跟著變差。',{health:-3}));
+  if(l.flags.venture){const v=l.flags.venture;l.flags.venture=null;const ok=Math.random()<v.p;let x=ok?VENT[v.k].s():VENT[v.k].f();
+   if(!ok&&l.happy>=70&&x.d.eco<0)x=R(x.t+'幸好家人團結、互相扶持，損失少了一些。',{...x.d,eco:Math.round(x.d.eco*.6)},x.x);
+   applyRes(l,x);res.push(Object.assign(x,{applied:true}))}
+  res.push(...r.apply(l));
+  if(r.age>=5&&Math.random()<.35){const m=rnd(MINI.filter(m=>!m.c||m.c(l)));res.push(R(m.t,m.d))}
+  res.forEach(x=>{if(!x.applied)applyRes(l,x)});
+  if(r.age>=15&&l.health>0&&l.health<30&&Math.random()<.6){const sup=l.happy>=70;const x=R(l.eco<20?'身體撐不住，生了一場大病。家裡沒錢好好治療，只能硬撐。':sup?'身體撐不住，生了一場大病。幸好家人輪流照顧、分攤醫藥費，負擔輕了一半。':'身體撐不住，生了一場大病，看醫生花了不少錢。',l.eco<20?{health:-6,happy:-3}:{eco:sup?-4:-8,happy:sup?0:-3});applyRes(l,x);res.push(x);l.flags.sick=true}
+  if(r.age<15&&l.health<5)l.health=5;
+  if(r.age>=10&&l.happy<25){const x=R('家裡出現危機：家人常吵架，關係越來越冷淡。下一個五年一定要多陪家人。');res.push(x);l.flags.crisis=true}
+  const items=checkItems(l,y);
+  const entry={year:y,age:r.age,title:r.title,lines:res.filter(x=>x.t).map(x=>x.t),items};
+  l.log.push(entry);checkDead(l,entry);
+  if(l.isPlayer){S.res=res;S.items=items;S.choice=r.choice?r.choice(l):null;S.chosen=null}
+  else if(!l.dead){const c=r.choice&&r.choice(l);if(c){const o=rnd(c.opts.filter(o=>okOpt(o,l))),x=o.f(l);applyRes(l,x);entry.lines.push('選擇「'+o.t+'」：'+x.t);entry.items.push(...checkItems(l,y));checkDead(l,entry)}}}
+ S.phase='result';render()}
+function checkDead(l,e){if(l.dead||l.health>0)return;l.dead={year:e.year,age:e.age};e.lines.push(`因為長期過勞，身體撐不住，在民國${e.year}年離開了人世。`)}
+function choose(i){const o=S.choice.opts[i],l=S.player;if(!okOpt(o,l))return;const x=o.f(l);applyRes(l,x);
+ const e=l.log[l.log.length-1];e.lines.push('選擇「'+o.t+'」：'+x.t);const it=checkItems(l,e.year);e.items.push(...it);checkDead(l,e);
+ S.chosen={o,x,it};render()}
+function next(){if(S.player.dead){S.phase='ending';render();window.scrollTo(0,0);return}const r=ROUNDS[S.i];if(r.reflect&&S.phase!=='reflect'){S.phase='reflect';S.flip=false;render();return}advance()}
+function saveRefl(){const r=ROUNDS[S.i],v=($('#refl')||{}).value||'';S.refl.push({age:r.age,year:BIRTH+r.age,q:r.reflect,a:v.trim()});advance()}
+function advance(){S.i++;if(S.i>=ROUNDS.length){S.phase='ending';render();window.scrollTo(0,0);return}beginRound();window.scrollTo(0,0)}
+
+function bars(l){return STATS.map(([k,n,c])=>`<div class="bar"><span>${n}</span><div class="track"><div class="fill" style="width:${l[k]}%;background:${c}"></div></div><b>${l[k]}</b></div>`).join('')}
+function shelf(l,lab){return l.items.length?`<div class="shelf">${l.items.map(i=>`<span class="item" title="${i.n}">${i.e}${lab?`<small>${i.n}</small>`:''}</span>`).join('')}</div>`:`<p class="small">家裡還沒有什麼值錢的東西。</p>`}
+function who(l){const f=FAM[l.fk];return`<div class="who"><span class="badge">${f.icon}</span><div><b>${l.name}</b><span class="small">${f.label}・${l.dead?`已在民國${l.dead.year}年離世`:JOBS[l.job][0]+'・'+ecoWord(l.eco)}</span></div></div>`}
+function side(){const p=S.player;
+ return`<div class="side"><div class="card"><h3>你的人生</h3>${who(p)}${bars(p)}<h3 style="margin-top:12px">家裡的東西</h3>${shelf(p,true)}</div>
+ <div class="card"><h3>同一年出生的孩子</h3><p class="small">同一個時代、不同的家庭，人生會怎麼走？</p>
+ ${S.others.map(l=>{const e=l.log[l.log.length-1];return`<div class="mini" style="margin-top:14px">${who(l)}${bars(l)}${shelf(l)}${e?`<div class="last">${esc(e.lines[e.lines.length-1]||'')}</div>`:''}</div>`}).join('')}</div></div>`}
+function cal(){const r=ROUNDS[S.i],y=BIRTH+r.age;
+ return`<div class="prog">${ROUNDS.map((_,j)=>`<span class="${j<S.i?'done':j===S.i?'now':''}"></span>`).join('')}</div>
+ <div class="cal ${S.flip?'flip':''}"><div class="cal-top"><div class="rings"><i></i><i></i><i></i></div><span>${esc(r.title)}</span></div>
+ <div class="cal-body"><div class="year"><small>民國</small>${y}</div><div><div class="age">${r.age===0?'你出生了':`你 ${r.age} 歲`}</div><div class="small">${S.player.name}・${FAM[S.player.fk].place}</div></div></div></div>`}
+function mainHTML(){const p=S.player,f=FAM[p.fk];
+ if(S.phase==='intro')return`<div class="cal flip"><div class="cal-top"><div class="rings"><i></i><i></i><i></i></div><span>人生的第一頁</span></div>
+  <div class="cal-body"><div class="year"><small>民國</small>${BIRTH}</div><div><div class="age">你是 ${p.name}</div><div class="small">${p.gender==='f'?'女孩':'男孩'}・出生在${f.place}的${f.label}</div></div></div></div>
+  <div class="card"><h2>${f.icon} ${f.label}</h2><p>${f.intro}</p><p>同一年，臺灣還有另外兩個孩子出生：${S.others.map(l=>`<b>${l.name}</b>（${FAM[l.fk].label}）`).join('、')}。你會在右邊看到他們的人生。</p>
+  <p>每一頁日曆代表五年。你要決定時間怎麼分配，遇到時代大事，也要做出自己的選擇。家裡越窮，越需要你幫忙賺錢；家裡越有錢，能選的路就越多。</p>
+  <div class="row"><button class="pri" data-a="begin">開始我的人生</button></div></div>`;
+ if(S.phase==='alloc'){const L=labels(ROUNDS[S.i].age),a=S.alloc,b=S.budget,used=a.study+a.work+a.family+a.rest+a.tutor;
+  const ks=Object.keys(L).filter(k=>k!=='tutor'||b.rich);
+  return cal()+`<div class="card"><h2>接下來五年，你要把時間花在哪裡？</h2>
+    <p class="${b.minWork||b.minRest||b.minFam?'warn':'hist'}" style="margin:8px 0">${b.note}</p>
+  <p class="small">每個人都有 3 顆基本時間豆${b.total>3?`，你家還能加購 ${b.total-3} 顆`:''}。15歲以後完全不休息、或工作太多，健康會大幅下降；健康太低會賺得少、容易生重病，歸零人生就會提早結束。完全不陪家人，家人感情會變淡；家庭幸福太低會吵架、影響健康，甚至出現家庭危機。成年後每五年都有固定的生活開銷。</p>
+  <div class="acts">${ks.map(k=>{const lock=(k==='work'&&a.work<=b.minWork)||(k==='rest'&&a.rest<=b.minRest)||(k==='family'&&a.family<=b.minFam);return`<div class="act"><div><b>${L[k][0]}</b><span class="small">${L[k][1]}${k==='work'&&b.minWork?`（至少 ${b.minWork} 顆）`:(k==='rest'&&b.minRest)||(k==='family'&&b.minFam)?'（至少 1 顆）':''}</span></div>
+  <div class="ctr"><button data-a="adj" data-k="${k}" data-d="-1" ${a[k]&&!lock?'':'disabled'} aria-label="減少${L[k][0]}">−</button><span class="dots">${'<i></i>'.repeat(a[k])}</span><button data-a="adj" data-k="${k}" data-d="1" ${used<b.total?'':'disabled'} aria-label="增加${L[k][0]}">+</button></div></div>`}).join('')}</div>
+  <div class="row"><span class="left">${used<3?`基本時間豆還剩 ${3-used} 顆`:b.total>3?`已加購 ${used-3} / ${b.total-3} 顆${used>3?`（家庭經濟 -${(used-3)*PAID}）`:''}`:'時間豆都安排好了'}</span><button class="pri" data-a="resolve" ${used>=3&&used<=b.total?'':'disabled'}>度過這五年</button></div></div>`}
+ if(S.phase==='result'){const r=ROUNDS[S.i];
+  let h=cal()+`<div class="hist"><h3>那時候的臺灣</h3><p style="margin:0">${r.hist}</p></div><div class="card"><h2>你的五年</h2><ul class="res">
+  ${S.res.map(x=>x.x.alloc?`<li>時間安排的結果 ${chips(x.d)}</li>`:`<li>${x.t} ${chips(x.d)}</li>`).join('')}
+  ${S.items.map(i=>`<li>${itemMsg(i)}</li>`).join('')}</ul>`;
+  if(S.choice&&!S.chosen&&!p.dead)h+=`<div class="choice"><h3>${S.choice.q}</h3><div class="opts">${S.choice.opts.map((o,j)=>{const ok=okOpt(o,p);return`<button data-a="choose" data-i="${j}" ${ok?'':'disabled'}><b>${o.t}${ok?'':'（家裡負擔不起）'}</b>${o.d?`<span class="small">${o.d}</span>`:''}</button>`}).join('')}</div></div>`;
+  if(S.chosen)h+=`<div class="choice"><h3>你選擇了「${S.chosen.o.t}」</h3><p style="margin:0">${S.chosen.x.t} ${chips(S.chosen.x.d)}</p>${S.chosen.it.map(i=>`<p style="margin:6px 0 0">${itemMsg(i)}</p>`).join('')}</div>`;
+  if(p.dead)h+=`<p class="warn">${p.name}因為長期過勞，身體撐不住，人生在民國${p.dead.year}年提早畫下句點。</p>`;
+  else if(p.health<20)h+=`<p class="warn">身體快撐不住了！健康歸零，人生就會提早結束。下一個五年一定要多休息。</p>`;
+  else if(p.health<40)h+=`<p class="warn">身體亮紅燈了：工作效率變差，也很容易生重病。記得安排休息。</p>`;
+  if(!p.dead&&p.happy<25)h+=`<p class="warn">家庭幸福太低，家裡出現危機了！下一個五年至少要用 1 顆時間豆陪家人。</p>`;
+  else if(!p.dead&&p.happy<40)h+=`<p class="warn">家裡氣氛很差，常常吵架，壓力也在傷害你的健康。記得多陪家人。</p>`;
+  if(!S.choice||S.chosen||p.dead)h+=`<div class="row"><button class="pri" data-a="next">${p.dead||S.i===ROUNDS.length-1&&!r.reflect?'走到人生的終點站':'撕下這一頁'}</button></div>`;
+  return h+`</div>`}
+ if(S.phase==='reflect'){const r=ROUNDS[S.i];
+  return cal()+`<div class="card"><h2>停下來想一想</h2><p>${r.reflect}</p><label for="refl" class="small">用你這一生的經歷回答，寫一兩句就好：</label><textarea id="refl" placeholder="我覺得……"></textarea>
+  <div class="row"><button class="pri" data-a="refl">寫好了，繼續</button></div></div>`}
+ return''}
+
+function ending(){const all=lives(),p=S.player;
+ const keyDecision=l=>{const c=[];l.log.forEach(e=>e.lines.forEach(t=>{if(t.startsWith('選擇'))c.push(t.split('：')[0].replace('選擇',''))}));return c};
+ return(p.dead?`<h1>民國${p.dead.year}年，${p.name}的人生提早結束了</h1>
+ <p>${p.name}只活到 ${p.dead.age} 多歲。長期過勞讓身體撐不住，沒能看到之後臺灣的改變。健康也是人生很重要的資源：當時很多人為了家計拚命工作，也付出了健康的代價。</p>`
+ :`<h1>民國${END}年，${p.name} 70 歲了</h1>
+ <p>民國102年底，高速公路拆除了人工收費站，改用ETC電子收費。你已經退休，${p.happy>=70?'兒孫圍繞，逢年過節一家人熱熱鬧鬧。':p.happy>=40?'孩子們各自成家，偶爾回來看看你。':'孩子都在外地，很少回家，晚年有些孤單。'}回頭看，這70年臺灣從農業社會、工業發展，走到了科技島。</p>`)+`
+ <p class="note">這是根據課本內容簡化的模擬，人物都是虛構的，不代表真實的人生。</p>
+ <section><h2>三個同年出生的人</h2><p>同樣出生在民國${BIRTH}年，為什麼三個人的人生不一樣？</p><div class="cmp">
+ ${all.map(l=>`<div class="card ${l.isPlayer?'me':''}">${who(l)}${bars(l)}${shelf(l)}<p class="small" style="margin-bottom:0">${l.isPlayer?'你':l.gender==='f'?'她':'他'}的選擇：${keyDecision(l).join('、')||'沒有特別的選擇'}${l.stance?`<br>對灣寶的看法：${l.stance}`:''}${l.dead?`<br><b>民國${l.dead.year}年因過勞生重病離世</b>`:''}</p></div>`).join('')}
+ </div></section>
+ <section><h2>${p.name}的人生年表</h2><div class="eras">
+ ${ERAS.map(([a,b,n])=>{const es=p.log.filter(e=>e.year>=a&&e.year<=b);return`<div class="era"><h3><span>${n}</span><span class="small">民國${a}${b<200?'～'+b:'年以後'}</span></h3><ol>${es.map(e=>`<li><b>民國${e.year}・${e.age}歲</b><span>${e.lines.map(esc).join(' ')}${e.items.length?' '+e.items.map(itemShort).join('；')+'。':''}</span></li>`).join('')}</ol></div>`}).join('')}
+ </div></section>
+ <section class="card"><h2>學習單</h2><div class="fields"><input type="text" id="cls" placeholder="班級"><input type="text" id="num" placeholder="座號"><input type="text" id="nm" placeholder="姓名"></div>
+ ${S.refl.map(r=>`<p><b>${r.age}歲時想一想：</b>${r.q}<br>${r.a?esc(r.a):'<span class="small">（沒有作答）</span>'}</p>`).join('')}
+ <p><b>最後，你想對 ${p.name} 說一句話：</b></p><textarea id="last" placeholder="謝謝你……"></textarea>
+ <div class="row"><button class="pri" data-a="copy">複製學習單文字</button><button data-a="again">再活一次</button><span class="toast" id="toast" aria-live="polite"></span></div>
+ <p class="small">複製後可以貼到 Classroom、Word 或 LINE 交給老師。</p></section>`}
+function sheetText(){const p=S.player,v=id=>(($('#'+id)||{}).value||'').trim();
+ return[`【臺灣人生：戰後世代 學習單】`,`班級：${v('cls')}　座號：${v('num')}　姓名：${v('nm')}`,`我的角色：${p.name}（${FAM[p.fk].label}，最後是${JOBS[p.job][0]}）`,'',
+ '◆ 人生年表',...p.log.map(e=>`民國${e.year}（${e.age}歲）${e.title}：${e.lines.join(' ')}`),'',
+ '◆ 我的反思',...S.refl.map(r=>`${r.q}\n→ ${r.a||'（沒有作答）'}`),'',`◆ 想對${p.name}說的話：${v('last')}`].join('\n')}
+async function copy(){const t=$('#toast');try{await navigator.clipboard.writeText(sheetText());t.textContent='已複製！'}catch(e){t.textContent='無法自動複製，請改用螢幕截圖。'}}
+
+function startHTML(){return`<div class="hero"><div><h1>臺灣人生：戰後世代</h1>
+ <p>民國${BIRTH}年，戰爭剛結束，你在臺灣出生。你不能選擇出生在哪一個家庭，但你可以選擇怎麼過每一個五年。</p>
+ <p>跟著土地改革、美援、加工出口區、十大建設、科學園區，走完一個人的70年，看看經濟發展怎麼改變一個家庭。</p>
+ <div class="row"><button class="pri" data-a="start">抽籤出生</button></div>
+ <p class="note">家庭是隨機抽出的：民國四十年代多數臺灣人務農，所以抽到佃農家的機會最大。這是根據課本內容簡化的模擬，人物都是虛構的。</p></div>
+ <div class="card"><h3>老師示範用：指定家庭</h3><p class="small">直接選一個家庭開始。</p><div class="fams">
+ ${Object.entries(FAM).map(([k,f])=>`<button data-a="start" data-k="${k}"><span>${f.icon}</span><b>${f.label}</b><small class="small">${f.place}</small></button>`).join('')}</div></div></div>`}
+function render(){const app=$('#app');
+ if(S.phase==='start')app.innerHTML=startHTML();
+ else if(S.phase==='ending')app.innerHTML=ending();
+ else app.innerHTML=`<div class="layout"><div>${mainHTML()}</div>${side()}</div>`;
+ S.flip=false}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+ if(a==='start')start(b.dataset.k);else if(a==='begin')beginRound();
+ else if(a==='adj'){S.alloc[b.dataset.k]+=+b.dataset.d;render()}
+ else if(a==='resolve')resolve();else if(a==='choose')choose(+b.dataset.i);
+ else if(a==='next')next();else if(a==='refl')saveRefl();
+ else if(a==='copy')copy();else if(a==='again'){S={phase:'start'};render();window.scrollTo(0,0)}});
+render();
+window.__sim={get S(){return S},start,beginRound,resolve,choose,next,saveRefl};
+}
+</script>
+</body>
+</html>
